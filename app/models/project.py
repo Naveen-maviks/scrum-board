@@ -30,6 +30,12 @@ class Project(Base):
     members: Mapped[List["ProjectMember"]] = relationship(
         "ProjectMember", back_populates="project", cascade="all, delete-orphan"
     )
+    sprints: Mapped[List["Sprint"]] = relationship(
+        "Sprint", back_populates="project", cascade="all, delete-orphan"
+    )
+    workflow_states: Mapped[List["WorkflowState"]] = relationship(
+        "WorkflowState", back_populates="project", cascade="all, delete-orphan"
+    )
 
 
 class ProjectMember(Base):
