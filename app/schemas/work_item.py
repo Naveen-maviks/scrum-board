@@ -1,0 +1,51 @@
+import uuid
+from datetime import datetime
+from typing import Optional
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from app.models.enums import WorkItemPriority, WorkItemType
+
+
+class WorkItemCreate(BaseModel):
+    project_id: uuid.UUID
+    title: str = Field(..., min_length=3, max_length=255)
+    description: Optional[str] = None
+    item_type: WorkItemType = WorkItemType.STORY
+    priority: WorkItemPriority = WorkItemPriority.MEDIUM
+    story_points: Optional[int] = Field(None, ge=0, le=100)
+    status_id: uuid.UUID
+    assignee_id: Optional[uuid.UUID] = None
+    sprint_id: Optional[uuid.UUID] = None
+    parent_id: Optional[uuid.UUID] = None
+
+
+class WorkItemUpdate(BaseModel):
+    title: Optional[str] = Field(None, min_length=3, max_length=255)
+    description: Optional[str] = None
+    item_type: Optional[WorkItemType] = None
+    priority: Optional[WorkItemPriority] = None
+    story_points: Optional[int] = Field(None, ge=0, le=100)
+    status_id: Optional[uuid.UUID] = None
+    assignee_id: Optional[uuid.UUID] = None
+    sprint_id: Optional[uuid.UUID] = None
+    parent_id: Optional[uuid.UUID] = None
+
+
+class WorkItemResponse(BaseModel):
+    id: uuid.UUID
+    project_id: uuid.UUID
+    ticket_key: str
+    title: str
+    item_type: WorkItemType
+    priority: WorkItemPriority
+    story_points: Optional[int]
+    status_id: uuid.UUID
+    assignee_id: Optional[uuid.UUID]
+    reporter_id: uuid.UUID
+    sprint_id: Optional[uuid.UUID]
+    parent_id: Optional[uuid.UUID]
+    created_at: datetime
+    updated_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)

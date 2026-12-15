@@ -40,3 +40,7 @@ class User(Base):
     project_memberships: Mapped[List["ProjectMember"]] = relationship(
         "ProjectMember", back_populates="user", cascade="all, delete-orphan"
     )
+
+    assigned_work_items: Mapped[List["WorkItem"]] = relationship(
+        "WorkItem", foreign_keys="[WorkItem.assignee_id]", back_populates="assignee"
+    )

@@ -1,6 +1,6 @@
 import uuid
 from datetime import datetime, timezone
-from typing import Optional
+from typing import List, Optional
 
 from sqlalchemy import DateTime, Enum as SQLEnum, ForeignKey, Index, Integer, String, Text
 from sqlalchemy.dialects.postgresql import UUID
@@ -40,6 +40,9 @@ class Sprint(Base):
     )
 
     project: Mapped["Project"] = relationship("Project", back_populates="sprints")
+    work_items: Mapped[List["WorkItem"]] = relationship(
+        "WorkItem", back_populates="sprint"
+    )
 
     __table_args__ = (
         Index("idx_sprint_project_status", "project_id", "status"),
@@ -66,4 +69,7 @@ class WorkflowState(Base):
 
     project: Mapped["Project"] = relationship(
         "Project", back_populates="workflow_states"
+    )
+    work_items: Mapped[List["WorkItem"]] = relationship(
+        "WorkItem", back_populates="status_state"
     )

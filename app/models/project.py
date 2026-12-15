@@ -36,6 +36,9 @@ class Project(Base):
     workflow_states: Mapped[List["WorkflowState"]] = relationship(
         "WorkflowState", back_populates="project", cascade="all, delete-orphan"
     )
+    work_items: Mapped[List["WorkItem"]] = relationship(
+        "WorkItem", back_populates="project", cascade="all, delete-orphan"
+    )
 
 
 class ProjectMember(Base):
